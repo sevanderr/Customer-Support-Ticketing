@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HelpDesk Pro - Customer Support Ticketing System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <div class="logo">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect width="32" height="32" rx="8" fill="#0066FF" />
+              <path d="M16 8L23 12V20L16 24L9 20V12L16 8Z" fill="white" />
+              <circle cx="16" cy="16" r="3" fill="#0066FF" />
+            </svg>
+            <span class="logo-text">HelpDesk Pro</span>
+          </div>
+        </div>
+        <nav class="header-nav">
+          <a href="#" class="nav-link active">Tickets</a>
+          <a href="#" class="nav-link">Analytics</a>
+          <a href="#" class="nav-link">Knowledge Base</a>
+          <a href="#" class="nav-link">Settings</a>
+        </nav>
+        <div class="header-right">
+          <button class="icon-button" aria-label="Notifications">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path
+                d="M15 6.66667C15 5.34058 14.4732 4.06881 13.5355 3.13113C12.5979 2.19345 11.3261 1.66667 10 1.66667C8.67392 1.66667 7.40215 2.19345 6.46447 3.13113C5.52678 4.06881 5 5.34058 5 6.66667C5 12.5 2.5 14.1667 2.5 14.1667H17.5C17.5 14.1667 15 12.5 15 6.66667Z"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M11.4417 17.5C11.2952 17.7526 11.0849 17.9622 10.8319 18.1079C10.5789 18.2537 10.292 18.3304 10 18.3304C9.70802 18.3304 9.42113 18.2537 9.16814 18.1079C8.91515 17.9622 8.70484 17.7526 8.55835 17.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="notification-badge">3</span>
+          </button>
+          <div class="user-profile">
+            <div class="user-avatar">SA</div>
+            <span class="user-name">Support Agent</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-section">
+            <h3 class="sidebar-title">Status</h3>
+            <ul class="filter-list">
+              <li>
+                <a href="#" class="filter-item active" data-filter="all">
+                  <span class="filter-dot"></span>
+                  All Tickets
+                  <span class="filter-count">247</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="filter-item" data-filter="open">
+                  <span class="filter-dot status-open"></span>
+                  Open
+                  <span class="filter-count">89</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="filter-item" data-filter="in-progress">
+                  <span class="filter-dot status-in-progress"></span>
+                  In Progress
+                  <span class="filter-count">52</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="filter-item" data-filter="resolved">
+                  <span class="filter-dot status-resolved"></span>
+                  Resolved
+                  <span class="filter-count">78</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="filter-item" data-filter="closed">
+                  <span class="filter-dot status-closed"></span>
+                  Closed
+                  <span class="filter-count">28</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sidebar-section">
+            <h3 class="sidebar-title">Priority</h3>
+            <ul class="filter-list">
+              <li>
+                <a href="#" class="filter-item" data-priority="urgent">
+                  <span class="priority-indicator priority-urgent"></span>
+                  Urgent
+                  <span class="filter-count">12</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="filter-item" data-priority="high">
+                  <span class="priority-indicator priority-high"></span>
+                  High
+                  <span class="filter-count">34</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="filter-item" data-priority="medium">
+                  <span class="priority-indicator priority-medium"></span>
+                  Medium
+                  <span class="filter-count">87</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="filter-item" data-priority="low">
+                  <span class="priority-indicator priority-low"></span>
+                  Low
+                  <span class="filter-count">114</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="sidebar-section">
+            <h3 class="sidebar-title">Assigned To</h3>
+            <ul class="filter-list">
+              <li>
+                <a href="#" class="filter-item">
+                  <div class="assignee-avatar">ME</div>
+                  My Tickets
+                  <span class="filter-count">45</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="filter-item">
+                  <div class="assignee-avatar">UN</div>
+                  Unassigned
+                  <span class="filter-count">23</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Tickets List -->
+        <section class="tickets-section">
+          <div class="section-header">
+            <div class="section-header-left">
+              <h1 class="section-title">All Tickets</h1>
+              <span class="section-subtitle">247 total tickets</span>
+            </div>
+            <div class="section-header-right">
+              <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path
+                    d="M8.25 14.25C11.5637 14.25 14.25 11.5637 14.25 8.25C14.25 4.93629 11.5637 2.25 8.25 2.25C4.93629 2.25 2.25 4.93629 2.25 8.25C2.25 11.5637 4.93629 14.25 8.25 14.25Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M15.75 15.75L12.4875 12.4875"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <input
+                  type="text"
+                  placeholder="Search tickets..."
+                  class="search-input"
+                />
+              </div>
+              <select class="sort-select">
+                <option>Sort by: Latest</option>
+                <option>Sort by: Oldest</option>
+                <option>Sort by: Priority</option>
+                <option>Sort by: Status</option>
+              </select>
+              <button class="btn-primary">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M8 3.33334V12.6667"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M3.33334 8H12.6667"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                New Ticket
+              </button>
+            </div>
+          </div>
+
+          <div class="tickets-list">
+            <!-- Ticket Item 1 -->
+            <article class="ticket-card" data-ticket-id="1">
+              <div class="ticket-checkbox">
+                <input type="checkbox" id="ticket-1" class="ticket-select" />
+                <label for="ticket-1"></label>
+              </div>
+              <div class="ticket-content">
+                <div class="ticket-header">
+                  <div class="ticket-header-left">
+                    <span class="ticket-id">#TK-2847</span>
+                    <span class="priority-badge priority-urgent">Urgent</span>
+                    <span class="status-badge status-open">Open</span>
+                  </div>
+                  <div class="ticket-meta">
+                    <span class="ticket-time">2 min ago</span>
+                  </div>
+                </div>
+                <h3 class="ticket-title">
+                  Payment processing failing for multiple customers
+                </h3>
+                <p class="ticket-preview">
+                  We're receiving reports from several customers that their
+                  payment transactions are failing at checkout. The error
+                  message indicates a gateway timeout...
+                </p>
+                <div class="ticket-footer">
+                  <div class="ticket-customer">
+                    <div class="customer-avatar">JD</div>
+                    <span class="customer-name">John Doe</span>
+                    <span class="customer-email">john.doe@example.com</span>
+                  </div>
+                  <div class="ticket-tags">
+                    <span class="tag">Billing</span>
+                    <span class="tag">Technical</span>
+                  </div>
+                  <button class="assignee-button">
+                    <div class="assignee-avatar small">SA</div>
+                    Assigned to me
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ticket Item 2 -->
+            <article class="ticket-card" data-ticket-id="2">
+              <div class="ticket-checkbox">
+                <input type="checkbox" id="ticket-2" class="ticket-select" />
+                <label for="ticket-2"></label>
+              </div>
+              <div class="ticket-content">
+                <div class="ticket-header">
+                  <div class="ticket-header-left">
+                    <span class="ticket-id">#TK-2846</span>
+                    <span class="priority-badge priority-high">High</span>
+                    <span class="status-badge status-in-progress"
+                      >In Progress</span
+                    >
+                  </div>
+                  <div class="ticket-meta">
+                    <span class="ticket-time">15 min ago</span>
+                  </div>
+                </div>
+                <h3 class="ticket-title">Unable to upload profile picture</h3>
+                <p class="ticket-preview">
+                  When I try to upload a new profile picture, I get an error
+                  saying "File size too large" even though my image is only
+                  500KB...
+                </p>
+                <div class="ticket-footer">
+                  <div class="ticket-customer">
+                    <div class="customer-avatar">ES</div>
+                    <span class="customer-name">Emily Smith</span>
+                    <span class="customer-email">emily.smith@example.com</span>
+                  </div>
+                  <div class="ticket-tags">
+                    <span class="tag">Account</span>
+                    <span class="tag">Bug</span>
+                  </div>
+                  <button class="assignee-button">
+                    <div class="assignee-avatar small">MJ</div>
+                    Michael Johnson
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ticket Item 3 -->
+            <article class="ticket-card" data-ticket-id="3">
+              <div class="ticket-checkbox">
+                <input type="checkbox" id="ticket-3" class="ticket-select" />
+                <label for="ticket-3"></label>
+              </div>
+              <div class="ticket-content">
+                <div class="ticket-header">
+                  <div class="ticket-header-left">
+                    <span class="ticket-id">#TK-2845</span>
+                    <span class="priority-badge priority-medium">Medium</span>
+                    <span class="status-badge status-open">Open</span>
+                  </div>
+                  <div class="ticket-meta">
+                    <span class="ticket-time">1 hour ago</span>
+                  </div>
+                </div>
+                <h3 class="ticket-title">
+                  Question about subscription pricing
+                </h3>
+                <p class="ticket-preview">
+                  I'm interested in upgrading to the Enterprise plan, but I need
+                  clarification on the pricing for additional team members. Do
+                  you offer volume discounts...
+                </p>
+                <div class="ticket-footer">
+                  <div class="ticket-customer">
+                    <div class="customer-avatar">RW</div>
+                    <span class="customer-name">Robert Wilson</span>
+                    <span class="customer-email"
+                      >robert.wilson@company.com</span
+                    >
+                  </div>
+                  <div class="ticket-tags">
+                    <span class="tag">Sales</span>
+                    <span class="tag">Pricing</span>
+                  </div>
+                  <button class="assignee-button unassigned">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M8 14C11.3137 14 14 11.3137 14 8C14 4.68629 11.3137 2 8 2C4.68629 2 2 4.68629 2 8C2 11.3137 4.68629 14 8 14Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M8 5.33334V8.00001"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M8 10.6667H8.00667"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    Unassigned
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ticket Item 4 -->
+            <article class="ticket-card" data-ticket-id="4">
+              <div class="ticket-checkbox">
+                <input type="checkbox" id="ticket-4" class="ticket-select" />
+                <label for="ticket-4"></label>
+              </div>
+              <div class="ticket-content">
+                <div class="ticket-header">
+                  <div class="ticket-header-left">
+                    <span class="ticket-id">#TK-2844</span>
+                    <span class="priority-badge priority-low">Low</span>
+                    <span class="status-badge status-resolved">Resolved</span>
+                  </div>
+                  <div class="ticket-meta">
+                    <span class="ticket-time">3 hours ago</span>
+                  </div>
+                </div>
+                <h3 class="ticket-title">How to export data to CSV format</h3>
+                <p class="ticket-preview">
+                  I need to export my customer data to a CSV file for analysis.
+                  Could you guide me through the export process...
+                </p>
+                <div class="ticket-footer">
+                  <div class="ticket-customer">
+                    <div class="customer-avatar">LB</div>
+                    <span class="customer-name">Lisa Brown</span>
+                    <span class="customer-email">lisa.brown@example.com</span>
+                  </div>
+                  <div class="ticket-tags">
+                    <span class="tag">Feature Request</span>
+                    <span class="tag">Data</span>
+                  </div>
+                  <button class="assignee-button">
+                    <div class="assignee-avatar small">SA</div>
+                    Assigned to me
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ticket Item 5 -->
+            <article class="ticket-card" data-ticket-id="5">
+              <div class="ticket-checkbox">
+                <input type="checkbox" id="ticket-5" class="ticket-select" />
+                <label for="ticket-5"></label>
+              </div>
+              <div class="ticket-content">
+                <div class="ticket-header">
+                  <div class="ticket-header-left">
+                    <span class="ticket-id">#TK-2843</span>
+                    <span class="priority-badge priority-high">High</span>
+                    <span class="status-badge status-open">Open</span>
+                  </div>
+                  <div class="ticket-meta">
+                    <span class="ticket-time">5 hours ago</span>
+                  </div>
+                </div>
+                <h3 class="ticket-title">
+                  Dashboard not loading - 500 Internal Server Error
+                </h3>
+                <p class="ticket-preview">
+                  Since this morning, I've been unable to access the main
+                  dashboard. Every time I try to load it, I receive a 500
+                  Internal Server Error...
+                </p>
+                <div class="ticket-footer">
+                  <div class="ticket-customer">
+                    <div class="customer-avatar">DM</div>
+                    <span class="customer-name">David Martinez</span>
+                    <span class="customer-email">david.m@company.com</span>
+                  </div>
+                  <div class="ticket-tags">
+                    <span class="tag">Technical</span>
+                    <span class="tag">Critical</span>
+                  </div>
+                  <button class="assignee-button">
+                    <div class="assignee-avatar small">TK</div>
+                    Tom Kelly
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Ticket Item 6 -->
+            <article class="ticket-card" data-ticket-id="6">
+              <div class="ticket-checkbox">
+                <input type="checkbox" id="ticket-6" class="ticket-select" />
+                <label for="ticket-6"></label>
+              </div>
+              <div class="ticket-content">
+                <div class="ticket-header">
+                  <div class="ticket-header-left">
+                    <span class="ticket-id">#TK-2842</span>
+                    <span class="priority-badge priority-medium">Medium</span>
+                    <span class="status-badge status-in-progress"
+                      >In Progress</span
+                    >
+                  </div>
+                  <div class="ticket-meta">
+                    <span class="ticket-time">Yesterday</span>
+                  </div>
+                </div>
+                <h3 class="ticket-title">
+                  Request for API documentation access
+                </h3>
+                <p class="ticket-preview">
+                  Our development team needs access to the API documentation to
+                  integrate your services. Could you provide credentials or a
+                  link to the developer portal...
+                </p>
+                <div class="ticket-footer">
+                  <div class="ticket-customer">
+                    <div class="customer-avatar">AT</div>
+                    <span class="customer-name">Anna Taylor</span>
+                    <span class="customer-email">anna.taylor@techcorp.com</span>
+                  </div>
+                  <div class="ticket-tags">
+                    <span class="tag">API</span>
+                    <span class="tag">Documentation</span>
+                  </div>
+                  <button class="assignee-button">
+                    <div class="assignee-avatar small">SA</div>
+                    Assigned to me
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination">
+            <button class="pagination-button" disabled>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M10 12L6 8L10 4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              Previous
+            </button>
+            <div class="pagination-numbers">
+              <button class="pagination-number active">1</button>
+              <button class="pagination-number">2</button>
+              <button class="pagination-number">3</button>
+              <span class="pagination-ellipsis">...</span>
+              <button class="pagination-number">12</button>
+            </div>
+            <button class="pagination-button">
+              Next
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M6 12L10 8L6 4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Conversation Drawer -->
+        <aside class="drawer" id="conversation-drawer">
+          <div class="drawer-header">
+            <div class="drawer-header-content">
+              <button class="drawer-back-button" id="close-drawer">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M12.5 15L7.5 10L12.5 5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <div class="drawer-title-section">
+                <h2 class="drawer-title">Ticket #TK-2847</h2>
+                <div class="drawer-badges">
+                  <span class="priority-badge priority-urgent">Urgent</span>
+                  <span class="status-badge status-open">Open</span>
+                </div>
+              </div>
+            </div>
+            <div class="drawer-actions">
+              <button class="icon-button">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M10 10.8333C10.4602 10.8333 10.8333 10.4602 10.8333 10C10.8333 9.53976 10.4602 9.16667 10 9.16667C9.53976 9.16667 9.16667 9.53976 9.16667 10C9.16667 10.4602 9.53976 10.8333 10 10.8333Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M10 5.00001C10.4602 5.00001 10.8333 4.62691 10.8333 4.16667C10.8333 3.70644 10.4602 3.33334 10 3.33334C9.53976 3.33334 9.16667 3.70644 9.16667 4.16667C9.16667 4.62691 9.53976 5.00001 10 5.00001Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M10 16.6667C10.4602 16.6667 10.8333 16.2936 10.8333 15.8333C10.8333 15.3731 10.4602 15 10 15C9.53976 15 9.16667 15.3731 9.16667 15.8333C9.16667 16.2936 9.53976 16.6667 10 16.6667Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <button class="icon-button">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M15.8333 5.83334L14.1666 4.16667M2.5 17.5L5.39167 17.0083C5.66056 16.9724 5.795 16.9544 5.92199 16.9112C6.03408 16.8729 6.14054 16.8205 6.23893 16.7553C6.34998 16.6821 6.44747 16.5846 6.64246 16.3896L17.0833 5.94876C17.8538 5.17829 17.8538 3.9284 17.0833 3.15793C16.3129 2.38746 15.063 2.38746 14.2925 3.15793L3.85167 13.5988C3.65668 13.7938 3.55918 13.8913 3.48599 14.0023C3.42081 14.1007 3.3684 14.2072 3.3301 14.3193C3.28687 14.4463 3.26889 14.5807 3.23292 14.8496L2.5 17.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <button class="icon-button">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M2.5 5H4.16667H17.5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M15.8333 4.99999V16.6667C15.8333 17.5 15 18.3333 14.1667 18.3333H5.83333C5 18.3333 4.16667 17.5 4.16667 16.6667V4.99999M6.66667 4.99999V3.33332C6.66667 2.49999 7.5 1.66666 8.33333 1.66666H11.6667C12.5 1.66666 13.3333 2.49999 13.3333 3.33332V4.99999"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="drawer-content">
+            <!-- Ticket Details -->
+            <div class="ticket-details">
+              <h3 class="detail-title">
+                Payment processing failing for multiple customers
+              </h3>
+
+              <div class="detail-row">
+                <div class="detail-label">Customer</div>
+                <div class="detail-value">
+                  <div class="customer-info">
+                    <div class="customer-avatar">JD</div>
+                    <div>
+                      <div class="customer-name-large">John Doe</div>
+                      <div class="customer-email-large">
+                        john.doe@example.com
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-label">Assigned To</div>
+                <div class="detail-value">
+                  <select class="assignee-select">
+                    <option>Support Agent (Me)</option>
+                    <option>Michael Johnson</option>
+                    <option>Tom Kelly</option>
+                    <option>Unassigned</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-label">Priority</div>
+                <div class="detail-value">
+                  <select class="priority-select">
+                    <option selected>Urgent</option>
+                    <option>High</option>
+                    <option>Medium</option>
+                    <option>Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-label">Status</div>
+                <div class="detail-value">
+                  <select class="status-select">
+                    <option selected>Open</option>
+                    <option>In Progress</option>
+                    <option>Resolved</option>
+                    <option>Closed</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-label">Tags</div>
+                <div class="detail-value">
+                  <div class="tags-input">
+                    <span class="tag removable"
+                      >Billing <button class="tag-remove">×</button></span
+                    >
+                    <span class="tag removable"
+                      >Technical <button class="tag-remove">×</button></span
+                    >
+                    <input
+                      type="text"
+                      placeholder="Add tag..."
+                      class="tag-input"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-label">Created</div>
+                <div class="detail-value detail-timestamp">
+                  Oct 20, 2025 at 2:45 PM
+                </div>
+              </div>
+
+              <div class="detail-row">
+                <div class="detail-label">Last Updated</div>
+                <div class="detail-value detail-timestamp">
+                  Oct 20, 2025 at 2:47 PM
+                </div>
+              </div>
+            </div>
+
+            <!-- Conversation Thread -->
+            <div class="conversation">
+              <h4 class="conversation-heading">Conversation</h4>
+
+              <!-- Message 1 - Customer -->
+              <div class="message message-customer">
+                <div class="message-avatar">JD</div>
+                <div class="message-content">
+                  <div class="message-header">
+                    <span class="message-author">John Doe</span>
+                    <span class="message-time">2:45 PM</span>
+                  </div>
+                  <div class="message-body">
+                    <p>
+                      Hello, we're receiving reports from several customers that
+                      their payment transactions are failing at checkout. The
+                      error message indicates a gateway timeout. This is
+                      affecting our business operations significantly.
+                    </p>
+                    <p>Can you please look into this urgently?</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Message 2 - Agent -->
+              <div class="message message-agent">
+                <div class="message-avatar agent-avatar">SA</div>
+                <div class="message-content">
+                  <div class="message-header">
+                    <span class="message-author">Support Agent</span>
+                    <span class="message-badge">You</span>
+                    <span class="message-time">2:46 PM</span>
+                  </div>
+                  <div class="message-body">
+                    <p>
+                      Hi John, thank you for reporting this issue. I understand
+                      how critical this is for your business operations.
+                    </p>
+                    <p>
+                      I'm escalating this to our payment systems team
+                      immediately and they'll investigate the gateway timeout.
+                      Can you provide me with a few transaction IDs that failed
+                      so we can track them in our logs?
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Message 3 - Customer -->
+              <div class="message message-customer">
+                <div class="message-avatar">JD</div>
+                <div class="message-content">
+                  <div class="message-header">
+                    <span class="message-author">John Doe</span>
+                    <span class="message-time">2:47 PM</span>
+                  </div>
+                  <div class="message-body">
+                    <p>
+                      Sure, here are three transaction IDs from the past hour:
+                    </p>
+                    <ul>
+                      <li>TXN-8492734</li>
+                      <li>TXN-8492801</li>
+                      <li>TXN-8492856</li>
+                    </ul>
+                    <p>
+                      All of them are showing "Gateway Timeout - Error 504" to
+                      our customers.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Internal Note -->
+              <div class="message message-internal">
+                <div class="message-avatar internal-avatar">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M7.33333 11.3333H8.66667V7.33333H7.33333V11.3333ZM8 5.66667C8.18889 5.66667 8.34733 5.60289 8.47533 5.47533C8.60289 5.34733 8.66667 5.18889 8.66667 5C8.66667 4.81111 8.60289 4.65267 8.47533 4.52467C8.34733 4.39711 8.18889 4.33333 8 4.33333C7.81111 4.33333 7.65289 4.39711 7.52533 4.52467C7.39733 4.65267 7.33333 4.81111 7.33333 5C7.33333 5.18889 7.39733 5.34733 7.52533 5.47533C7.65289 5.60289 7.81111 5.66667 8 5.66667ZM8 14.6667C7.07778 14.6667 6.21111 14.4916 5.4 14.1413C4.58889 13.7916 3.88333 13.3167 3.28333 12.7167C2.68333 12.1167 2.20844 11.4111 1.85867 10.6C1.50933 9.78889 1.33444 8.92222 1.334 8C1.334 7.07778 1.50911 6.21111 1.85933 5.4C2.209 4.58889 2.68389 3.88333 3.284 3.28333C3.884 2.68333 4.58956 2.20822 5.40067 1.858C6.21133 1.50822 7.078 1.33356 8 1.334C8.92222 1.334 9.78889 1.50911 10.6 1.85933C11.4111 2.209 12.1167 2.68389 12.7167 3.284C13.3167 3.884 13.7918 4.58956 14.142 5.40067C14.4918 6.21133 14.6664 7.078 14.666 8C14.666 8.92222 14.4909 9.78889 14.1407 10.6C13.7909 11.4111 13.316 12.1167 12.716 12.7167C12.116 13.3167 11.4104 13.7918 10.5993 14.142C9.78867 14.4918 8.922 14.6664 8 14.6667Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </div>
+                <div class="message-content">
+                  <div class="message-header">
+                    <span class="message-author">Internal Note</span>
+                    <span class="message-time">2:48 PM</span>
+                  </div>
+                  <div class="message-body">
+                    <p>
+                      Escalated to payment systems team. Ticket priority set to
+                      Urgent. Monitoring for similar reports from other
+                      customers.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reply Box -->
+            <div class="reply-box">
+              <div class="reply-tabs">
+                <button class="reply-tab active">Reply</button>
+                <button class="reply-tab">Internal Note</button>
+              </div>
+              <div class="reply-editor">
+                <textarea
+                  class="reply-textarea"
+                  placeholder="Type your response..."
+                ></textarea>
+                <div class="reply-toolbar">
+                  <div class="reply-toolbar-left">
+                    <button class="toolbar-button" title="Bold">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                      >
+                        <path
+                          d="M4 2.66667V13.3333M4 8H8.66667C9.73333 8 10.6667 7.06667 10.6667 6C10.6667 4.93333 9.73333 4 8.66667 4H4V8ZM4 8H9.33333C10.4 8 11.3333 8.93333 11.3333 10C11.3333 11.0667 10.4 12 9.33333 12H4V8Z"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                    <button class="toolbar-button" title="Italic">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                      >
+                        <path
+                          d="M6.66667 2.66667H12M4 13.3333H9.33333M9.33333 2.66667L6.66667 13.3333"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                    <button class="toolbar-button" title="Link">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                      >
+                        <path
+                          d="M6.66667 8.66667C6.95298 9.04945 7.31607 9.36616 7.73185 9.5969C8.14763 9.82765 8.60698 9.96747 9.08014 10.0074C9.5533 10.0473 10.0293 9.98676 10.477 9.82885C10.9248 9.67094 11.3341 9.41943 11.6787 9.09067L13.6787 7.09067C14.2628 6.4826 14.5866 5.66179 14.5788 4.80896C14.571 3.95614 14.2322 3.14139 13.6368 2.54398C13.0415 1.94657 12.2301 1.60556 11.3796 1.59498C10.5291 1.5844 9.70988 1.90506 9.10067 2.48667L7.93333 3.64667"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M9.33333 7.33333C9.04703 6.95055 8.68394 6.63384 8.26815 6.4031C7.85237 6.17235 7.39302 6.03253 6.91986 5.99263C6.4467 5.95274 5.9707 6.01324 5.52295 6.17115C5.07519 6.32906 4.66587 6.58057 4.32133 6.90933L2.32133 8.90933C1.73722 9.5174 1.41343 10.3382 1.42122 11.191C1.42901 12.0439 1.76782 12.8586 2.36317 13.456C2.95851 14.0534 3.7699 14.3944 4.6204 14.405C5.4709 14.4156 6.29012 14.0949 6.89933 13.5133L8.06 12.3533"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                    <button class="toolbar-button" title="Attach file">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                      >
+                        <path
+                          d="M14 8.66667V10.6667C14 11.7275 13.5786 12.745 12.8284 13.4951C12.0783 14.2452 11.0609 14.6667 10 14.6667H6C4.93913 14.6667 3.92172 14.2452 3.17157 13.4951C2.42143 12.745 2 11.7275 2 10.6667V5.33333C2 4.27247 2.42143 3.25505 3.17157 2.50491C3.92172 1.75476 4.93913 1.33333 6 1.33333H10.6667"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M12 1.33333V5.33333M14 3.33333H10"
+                          stroke="currentColor"
+                          stroke-width="1.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="reply-toolbar-right">
+                    <button class="btn-secondary">Save Draft</button>
+                    <button class="btn-primary">Send Reply</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-left">
+            <div class="footer-logo">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="32" height="32" rx="8" fill="#0066FF" />
+                <path d="M16 8L23 12V20L16 24L9 20V12L16 8Z" fill="white" />
+                <circle cx="16" cy="16" r="3" fill="#0066FF" />
+              </svg>
+              <span>HelpDesk Pro</span>
+            </div>
+            <p class="footer-tagline">Enterprise customer support platform</p>
+          </div>
+          <div class="footer-links">
+            <div class="footer-column">
+              <h5 class="footer-heading">Product</h5>
+              <a href="#" class="footer-link">Features</a>
+              <a href="#" class="footer-link">Pricing</a>
+              <a href="#" class="footer-link">Integrations</a>
+              <a href="#" class="footer-link">API Docs</a>
+            </div>
+            <div class="footer-column">
+              <h5 class="footer-heading">Company</h5>
+              <a href="#" class="footer-link">About Us</a>
+              <a href="#" class="footer-link">Careers</a>
+              <a href="#" class="footer-link">Blog</a>
+              <a href="#" class="footer-link">Contact</a>
+            </div>
+            <div class="footer-column">
+              <h5 class="footer-heading">Support</h5>
+              <a href="#" class="footer-link">Help Center</a>
+              <a href="#" class="footer-link">Community</a>
+              <a href="#" class="footer-link">Status</a>
+              <a href="#" class="footer-link">Security</a>
+            </div>
+            <div class="footer-column">
+              <h5 class="footer-heading">Legal</h5>
+              <a href="#" class="footer-link">Privacy Policy</a>
+              <a href="#" class="footer-link">Terms of Service</a>
+              <a href="#" class="footer-link">Cookie Policy</a>
+              <a href="#" class="footer-link">GDPR</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copyright">
+            &copy; 2025 HelpDesk Pro. All rights reserved. Crafted by
+            <strong>Sevander</strong>
+          </p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Twitter">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  d="M15.751 2.5H18.4l-5.771 6.594L19.5 17.5h-5.339l-4.157-5.435L5.219 17.5H2.57l6.174-7.059L2.5 2.5h5.479l3.756 4.963L15.751 2.5zm-.933 13.483h1.48L7.378 3.99H5.785l9.033 11.993z"
+                />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  d="M4.75 2.5a2.25 2.25 0 100 4.5 2.25 2.25 0 000-4.5zM2.75 8.75h4v10h-4v-10zm6.5 0h3.75v1.375a5 5 0 014.125-1.875c3.875 0 4.875 2.375 4.875 6.125v6.375h-4v-5.625c0-1.5-.031-3.438-2.094-3.438-2.094 0-2.406 1.625-2.406 3.313v5.75h-4v-10z"
+                />
+              </svg>
+            </a>
+            <a href="#" class="social-link" aria-label="GitHub">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M10 0C4.477 0 0 4.477 0 10c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0110 4.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C17.137 18.163 20 14.418 20 10c0-5.523-4.477-10-10-10z"
+                />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
